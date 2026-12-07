@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Oson Dars va Oson Sinf'ni yuklab olish</title>
+</head>
+<body>
+<p id="izoh" hidden style="font:16px/1.5 system-ui,sans-serif;margin:40px 24px">Sahifa ochilmadi. Internetni tekshirib, sahifani yangilang.</p>
+<noscript><p>Oson Sinf: <a href="https://office.osonacademy.uz/dars/oson-sinf.zip">yuklab olish</a>. Oson Dars uchun brauzerda JavaScript yoqilgan bo'lishi kerak.</p></noscript>
+<script>
+// https://osonacademy.uz/dars — manzil shu yerda (OsonBlog), sahifa va fayllar office.osonacademy.uz/dars/ da (har push'da o'zi yangilanadi;
+// manba: sinxron-taqdimot/yuklash/). Bu fayl faqat o'sha sahifani ochadi, shuning uchun uni qayta joylash kerak bo'lmaydi.
+(async () => {
+  const MANBA = 'https://office.osonacademy.uz/dars/';
+  try {
+    const r = await fetch(MANBA, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    const html = (await r.text()).replace('<head>', `<head>\n<base href="${MANBA}">`);
+    document.open(); document.write(html); document.close();
+  } catch (e) { console.error(e); document.getElementById('izoh').hidden = false; }
+})();
+</script>
+</body>
+</html>
