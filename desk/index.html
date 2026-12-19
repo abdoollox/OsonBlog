@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>OsonDesk: operator kompyuteringizga ulanib yordam beradi</title>
+<meta name="description" content="Oson Apteka'ning masofadan yordam dasturi. O'rnatish shart emas.">
+<!-- havola Telegram'ga qo'yilganda chiqadigan ko'rinish (rasm: osondesk/logo/yasash.mjs → ulashish.png) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://osonacademy.uz/desk/">
+<meta property="og:title" content="OsonDesk">
+<meta property="og:description" content="Oson Apteka'ning masofadan yordam dasturi. O'rnatish shart emas.">
+<meta property="og:image" content="https://desk.osonacademy.uz/yuklash/ulashish.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<p id="izoh" hidden style="font:16px/1.5 system-ui,sans-serif;margin:40px 24px">Sahifa ochilmadi. Internetni tekshirib, sahifani yangilang.</p>
+<noscript><p>OsonDesk: <a href="https://desk.osonacademy.uz/OsonDesk.exe">yuklab olish</a></p></noscript>
+<script>
+// https://osonacademy.uz/desk — manzil shu yerda (OsonBlog), sahifa va fayllar desk.osonacademy.uz/yuklash/ da (osondesk/server/joyla.mjs;
+// manba: osondesk/server/panel/yuklash/). Bu fayl faqat o'sha sahifani ochadi, shuning uchun uni qayta joylash kerak bo'lmaydi.
+(async () => {
+  const MANBA = 'https://desk.osonacademy.uz/yuklash/';
+  try {
+    const r = await fetch(MANBA, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    const html = (await r.text()).replace('<head>', `<head>\n<base href="${MANBA}">`);
+    document.open(); document.write(html); document.close();
+  } catch (e) { console.error(e); document.getElementById('izoh').hidden = false; }
+})();
+</script>
+</body>
+</html>
